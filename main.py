@@ -12,9 +12,9 @@ def S(d):
  l=""
  for h in d["history"][::-1]:
   if h[0]=="c":l=h[11:];break
- p=d["name"]+", "+M[d["mood"]]+(" "+" ".join(r)if r else"")+" again."
+ p=" ".join([d["name"]+",",M[d["mood"]]]+r+["again."])
  if[w.lower()for w in F(p)]==[w.lower()for w in F(l)]:p+=" again."
- n=list(dict.fromkeys(N(m)))
+ n=[*dict.fromkeys(N(m))]
  return{"reply":p,"remember":[" ".join(n)]if n else[]}
 i=os.getenv("MAKEFUN_INPUT_DIR","/input")
 o=os.getenv("MAKEFUN_OUTPUT_DIR","/output")
